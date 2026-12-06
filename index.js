@@ -26,7 +26,7 @@ function enterSecretPassword (req, res, next) {
 app.use(enterSecretPassword);
 
 app.get("/", (req, res) => {
-    res.sendFile(__dirname + "/public/index.html");
+    res.sendFile(__dirname + "/index.html");
 }); 
 
 /*create if statement that brings back 
