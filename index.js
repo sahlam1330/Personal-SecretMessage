@@ -26,14 +26,14 @@ function enterSecretPassword (req, res, next) {
 app.use(enterSecretPassword);
 
 app.get("/", (req, res) => {
-    res.sendFile(__dirname + "/index.html");
+    res.sendFile(__dirname + "/docs/index.html");
 }); 
 
 /*create if statement that brings back 
 user to page if password isn't correct*/
 app.post("/check", (req, res) => {
    if (userIsAuthorized){
-    res.sendFile(__dirname + "/public/secret.html");
+    res.sendFile(__dirname + "/docs/secret.html");
    } else {
     res.redirect("/");
    }
