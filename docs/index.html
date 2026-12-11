@@ -1,23 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Secrets</title>
 </head>
 
 <body>
   <h1>Secrets</h1>
-  <form action="/check" method="POST">
+
+  <form id="password-form">
     <label for="password">Password:</label>
     <input type="text" id="password" name="password" required>
     <input type="submit" value="Submit">
   </form>
-</body>
+  <p id="message"></p>
 
-<script>
-  window.onload = function () {
-    alert("The password is: ILoveProgramming");
-  };
-</script>
+  <script>
+    window.onload = function () {
+      alert("The password is: ILoveProgramming");
+    };
+
+    document.getElementById("password-form").addEventListener("submit", function (e) {
+      e.preventDefault(); // stops the form from posting to /check
+
+      const password = document.getElementById("password").value;
+
+      if (password === "ILoveProgramming") {
+        window.location.href = "secret.html";
+      } else {
+        document.getElementById("message").textContent = "Wrong password, try again.";
+        document.getElementById("password").value = "";
+      }
+    });
+  </script>
+</body>
 
 </html>
